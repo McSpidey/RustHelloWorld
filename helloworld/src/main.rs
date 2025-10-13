@@ -37,7 +37,6 @@ async fn main() {
         // map: transforms the Ok value
         .map(|resp| {
             println!("Request successful (map).");
-            println!("Status: {}", resp.status());
             resp
         })
         // and_then: chains another operation if Ok
@@ -48,6 +47,13 @@ async fn main() {
         // inspect: lets you peek at the value without changing it
         .inspect(|resp| {
             println!("Inspect: Status is {}", resp.status());
+            if let Some(header_value) = resp.headers().get("content-type") {
+                match header_value.to_str() {
+                    Ok(headers) => println!("Inspect: Content-Type header is {:?}", headers),
+                    Err(e) => println!("Inspect: Failed to parse Content-Type header: {}", e),
+                }
+            }
+            println!("Inspect: Response URL is {}", resp.url());
         })
         // or_else: handles the Err case
         .or_else(|e| {
