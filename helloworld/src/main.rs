@@ -4,9 +4,9 @@ use tokio::time::Instant;
 async fn main() {
     println!("Hello, world!");
 
-    let start = Instant::now();
     println!("Starting HTTP GET request to https://example.com");
 
+    let start = Instant::now();
     match reqwest::get("https://example.com").await {
         Ok(resp) => {
             println!("Request successful.");
